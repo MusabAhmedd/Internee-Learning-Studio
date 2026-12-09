@@ -1,7 +1,8 @@
 import type { FirebaseIdTokenClaims } from "./verify-id-token";
+import { decodeJwtSegment, verifyFirebaseIdToken } from "./verify-id-token";
 import { z } from "zod";
 import { attestRequest } from "./app-attestation";
-import { verifyFirebaseIdToken } from "./verify-id-token";
+import { isDemo } from "./firebase-admin";
 import { uidSchema } from "./schemas";
 
 import { HttpError } from "./http-error";
@@ -64,6 +65,44 @@ export async function identity(
       "CONFIG_ERROR",
       "Server is not configured. Contact the administrator.",
     );
+
+  if (isDemo()) {
+    const parts = token.split(".");
+    if (parts.length !== 3)
+      throw new HttpError(
+        401,
+        "UNAUTHENTICATED",
+        "Invalid session token.",
+      );
+    let claims: Record<string, unknown>;
+    try {
+      claims = decodeJwtSegment(parts[1]);
+    } catch {
+      throw new HttpError(
+        401,
+        "UNAUTHENTICATED",
+        "Invalid token payload.",
+      );
+    }
+    const exp = Number(claims.exp);
+    const now = Math.floor(Date.now() / 1000);
+    if (!exp || exp <= now) {
+      throw new HttpError(
+        401,
+        "UNAUTHENTICATED",
+        "Token expired.",
+      );
+    }
+    const result = {
+      uid: String(claims.sub ?? ""),
+      email: claims.email ? String(claims.email) : undefined,
+      admin: claims.admin === true,
+      auth_time: Number(claims.auth_time) || 0,
+    };
+    uidSchema.parse(result.uid);
+    return result;
+  }
+
   try {
     const claims = await verifyFirebaseIdToken(token, projectId);
     uidSchema.parse(claims.uid);

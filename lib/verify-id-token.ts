@@ -39,7 +39,7 @@ async function fetchKeys() {
   return keys;
 }
 
-function decodeJwtSegment<T = Record<string, unknown>>(segment: string): T {
+export function decodeJwtSegment<T = Record<string, unknown>>(segment: string): T {
   const decoded = Buffer.from(segment, "base64url").toString("utf-8");
   try {
     return JSON.parse(decoded) as T;
