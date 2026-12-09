@@ -41,12 +41,14 @@ export default function Login() {
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
-  const { user, loading, error: sessionError } = useAuth();
+  const [redirecting, setRedirecting] = useState(false);
+  const { loading, error: sessionError } = useAuth();
   const router = useRouter();
 
   async function checkProfileAndRedirect() {
     const current = browserAuth().currentUser;
     if (!current) {
+      setRedirecting(false);
       setError("Could not restore your session. Sign in again.");
       return;
     }
@@ -55,6 +57,7 @@ export default function Login() {
       headers: { Authorization: `Bearer ${idToken}` },
     });
     if (!res.ok) {
+      setRedirecting(false);
       await signOut(browserAuth());
       setError("Sign-in failed. Please try again.");
       return;
@@ -62,9 +65,11 @@ export default function Login() {
     const data = await res.json();
     if (!data.profile) {
       // Signed in but no profile yet: send to onboarding.
+      setRedirecting(false);
       router.replace("/onboarding");
       return;
     }
+    setRedirecting(false);
     router.replace("/dashboard");
   }
 
@@ -84,8 +89,10 @@ export default function Login() {
         return;
       }
       await signInWithEmailAndPassword(browserAuth(), email, secret);
+      setRedirecting(true);
       await checkProfileAndRedirect();
     } catch (err) {
+      setRedirecting(false);
       setError(authMessage(err));
     } finally {
       setBusy(null);
@@ -95,10 +102,12 @@ export default function Login() {
   async function google() {
     setBusy("google");
     setError(null);
+    setRedirecting(true);
     try {
       await signInWithPopup(browserAuth(), new GoogleAuthProvider());
       await checkProfileAndRedirect();
     } catch (err) {
+      setRedirecting(false);
       setError(authMessage(err));
     } finally {
       setBusy(null);
@@ -118,7 +127,7 @@ export default function Login() {
         <Notice>{success}</Notice>
       )}
       {(error || sessionError) && <Notice>{error ?? sessionError}</Notice>}
-      {loading || user ? (
+      {loading || redirecting ? (
         <Loading label="Checking session…" />
       ) : (
         <>
