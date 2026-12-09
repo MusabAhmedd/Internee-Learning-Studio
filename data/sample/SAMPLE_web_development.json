@@ -1,0 +1,245 @@
+{
+  "source": "SAMPLE",
+  "modules": [
+    {
+      "id": "wd-html-css",
+      "title": "HTML and CSS Fundamentals",
+      "order": 1,
+      "description": "Structure web pages with HTML and style them with CSS.",
+      "track": "Web Development",
+      "lessons": [
+        {
+          "id": "wd-html-intro",
+          "title": "HTML Structure and Semantics",
+          "order": 1,
+          "level": "Beginner",
+          "content": "## HTML Document Structure\nEvery HTML page starts with a doctype declaration, followed by html, head, and body elements. The head contains metadata; the body contains visible content.\n\n## Semantic Elements\nUse header, nav, main, section, article, aside, and footer to describe content structure. Semantic HTML improves accessibility and SEO.\n\n## Forms and Inputs\nform elements wrap input, select, textarea, and button. Labels associate text with inputs for accessibility. Use type attributes for validation.\n\n## Links and Images\nAnchor tags create hyperlinks. Image tags embed pictures with alt text for screen readers. Use relative or absolute URLs.\n\n## Lists and Tables\nOrdered and unordered lists organize items. Tables display tabular data with rows and cells. Use th for headers and scope for association.",
+          "topics": ["HTML", "Semantics", "Forms"],
+          "estMinutes": 40,
+          "quizzes": [
+            {
+              "id": "wd-html-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which HTML element is semantically correct for a page footer?",
+                "topic": "Semantics",
+                "options": ["<div>", "<footer>", "<section>", "<span>"],
+                "answer": "<footer>"
+              }
+            },
+            {
+              "id": "wd-html-q2",
+              "question": {
+                "type": "short",
+                "prompt": "What attribute provides alternative text for images?",
+                "topic": "HTML",
+                "answer": "alt",
+                "rubric": "Credit answers identifying the alt attribute on img tags."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wd-css-styling",
+      "title": "CSS Styling and Layout",
+      "order": 2,
+      "description": "Style pages with selectors, box model, flexbox, and responsive design.",
+      "track": "Web Development",
+      "lessons": [
+        {
+          "id": "wd-css-intro",
+          "title": "CSS Selectors and Box Model",
+          "order": 1,
+          "level": "Beginner",
+          "content": "## CSS Selectors\nType selectors target elements. Class selectors use dots. ID selectors use hashes. Attribute selectors match element attributes.\n\n## Box Model\nEvery element has content, padding, border, and margin. Total width equals content plus padding plus border plus margin.\n\n## Display Values\nblock elements take full width. inline elements flow with text. inline-block combines both. none removes elements from layout.\n\n## Flexbox Container\ndisplay: flex enables flexbox. justify-content aligns items horizontally. align-items aligns items vertically. flex-wrap controls wrapping.\n\n## Responsive Design\nMedia queries apply styles based on viewport size. Use max-width for images. Relative units (rem, em, %) scale better than fixed pixels.",
+          "topics": ["CSS", "Flexbox", "Responsive design"],
+          "estMinutes": 45,
+          "quizzes": [
+            {
+              "id": "wd-css-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which CSS property centers flex items horizontally?",
+                "topic": "Flexbox",
+                "options": ["align-items", "justify-content", "flex-direction", "flex-wrap"],
+                "answer": "justify-content"
+              }
+            },
+            {
+              "id": "wd-css-q2",
+              "question": {
+                "type": "short",
+                "prompt": "What does the CSS box model include?",
+                "topic": "CSS",
+                "answer": "Content, padding, border, and margin",
+                "rubric": "Credit answers listing all four box model components."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wd-javascript",
+      "title": "JavaScript and DOM Manipulation",
+      "order": 2,
+      "description": "Add interactivity with JavaScript and manipulate the DOM.",
+      "track": "Web Development",
+      "lessons": [
+        {
+          "id": "wd-js-intro",
+          "title": "JavaScript Basics and DOM",
+          "order": 1,
+          "level": "Beginner",
+          "content": "## Variables and Types\nUse const for values that never change, let for reassignment, and avoid var. JavaScript has dynamic types: string, number, boolean, null, undefined, object, symbol.\n\n## Functions and Arrow Functions\nfunction declarations are hoisted. Arrow functions have concise syntax and lexical this binding.\n\n## DOM Selection\ndocument.getElementById, querySelector, and querySelectorAll select elements. querySelector supports CSS selectors.\n\n## Event Listeners\naddEventListener attaches handlers for click, submit, change, and other events. Use preventDefault to stop form submissions.\n\n## DOM Manipulation\ncreateElement creates new elements. appendChild and insertBefore add them. textContent and innerHTML modify content. classList toggles classes.",
+          "topics": ["JavaScript", "DOM", "Events"],
+          "estMinutes": 50,
+          "quizzes": [
+            {
+              "id": "wd-js-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which method selects the first element matching a CSS selector?",
+                "topic": "DOM",
+                "options": ["getElementsByClassName", "querySelector", "getElementsByTagName", "getElementsByName"],
+                "answer": "querySelector"
+              }
+            },
+            {
+              "id": "wd-js-q2",
+              "question": {
+                "type": "short",
+                "prompt": "What is the difference between const and let?",
+                "topic": "JavaScript",
+                "answer": "const cannot be reassigned; let can be reassigned",
+                "rubric": "Credit answers explaining that const creates read-only bindings while let allows reassignment."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wd-react",
+      "title": "React and Modern Frontend",
+      "order": 3,
+      "description": "Build component-based user interfaces with React.",
+      "track": "Web Development",
+      "lessons": [
+        {
+          "id": "wd-react-intro",
+          "title": "React Components and Hooks",
+          "order": 1,
+          "level": "Intermediate",
+          "content": "## Components\nReact components are JavaScript functions that return JSX. They can be reused and composed to build complex UIs.\n\n## Props\nProps pass data from parent to child components. Props are read-only. Use prop drilling for simple state sharing.\n\n## State with useState\nuseState declares component state. The setter function triggers re-renders when called with a new value.\n\n## Effects with useEffect\nuseEffect runs side effects after render. Dependencies array controls when the effect re-runs. Empty array runs once on mount.\n\n## Event Handling\nJSX event handlers use camelCase (onClick, onChange). Pass functions, not results. Use e.preventDefault() for forms.",
+          "topics": ["React", "Hooks", "Components"],
+          "estMinutes": 55,
+          "quizzes": [
+            {
+              "id": "wd-react-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which hook manages component state?",
+                "topic": "Hooks",
+                "options": ["useEffect", "useState", "useRef", "useContext"],
+                "answer": "useState"
+              }
+            },
+            {
+              "id": "wd-react-q2",
+              "question": {
+                "type": "short",
+                "prompt": "Are props mutable in React?",
+                "topic": "Components",
+                "answer": "No, props are read-only",
+                "rubric": "Credit answers stating that props are immutable and should not be modified by child components."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wd-nodejs",
+      "title": "Node.js and Backend APIs",
+      "order": 4,
+      "description": "Build server-side applications and REST APIs with Node.js.",
+      "track": "Web Development",
+      "lessons": [
+        {
+          "id": "wd-node-intro",
+          "title": "Node.js and Express APIs",
+          "order": 1,
+          "level": "Intermediate",
+          "content": "## Node.js Runtime\nNode.js runs JavaScript outside the browser using the V8 engine. It is single-threaded with an event loop for non-blocking I/O.\n\n## Express Framework\nExpress simplifies routing, middleware, and request/response handling. app.get, app.post, app.put, app.delete define routes.\n\n## Middleware\nMiddleware functions have access to req, res, and next. They can modify requests, end responses, or pass control to the next handler.\n\n## REST API Design\nUse HTTP methods correctly: GET to read, POST to create, PUT to update, DELETE to remove. Return appropriate status codes (200, 201, 400, 404, 500).\n\n## Environment Variables\nStore secrets like database URLs and API keys in .env files. Access them with process.env. Never commit secrets to version control.",
+          "topics": ["Node.js", "Express", "REST APIs"],
+          "estMinutes": 60,
+          "quizzes": [
+            {
+              "id": "wd-node-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which HTTP method creates a new resource?",
+                "topic": "REST APIs",
+                "options": ["GET", "POST", "PUT", "DELETE"],
+                "answer": "POST"
+              }
+            },
+            {
+              "id": "wd-node-q2",
+              "question": {
+                "type": "short",
+                "prompt": "What does middleware do in Express?",
+                "topic": "Express",
+                "answer": "Functions that process req/res before route handlers",
+                "rubric": "Credit answers explaining middleware intercepts requests and can modify, respond, or pass to next."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wd-system-design",
+      "title": "System Design and Performance",
+      "order": 5,
+      "description": "Architect scalable web applications and optimize performance.",
+      "track": "Web Development",
+      "lessons": [
+        {
+          "id": "wd-system-intro",
+          "title": "Scalable Architecture and Performance",
+          "order": 1,
+          "level": "Advanced",
+          "content": "## Caching\nClient-side, CDN, and server-side caching reduce latency. Use appropriate cache headers (Cache-Control, ETag) for efficient invalidation.\n\n## Load Balancing\nDistribute traffic across multiple servers using round-robin, least connections, or IP hash. Health checks remove unhealthy instances.\n\n## Database Optimization\nIndex frequently queried columns. Use EXPLAIN to analyze queries. Consider read replicas for read-heavy workloads.\n\n## Authentication and Authorization\nJWTs encode claims in tokens. OAuth enables third-party login. RBAC controls access based on roles. Validate tokens on every request.\n\n## Monitoring and Observability\nLogs, metrics, and traces help debug issues. Structured logging and distributed tracing are essential for microservices.",
+          "topics": ["System design", "Performance", "Security"],
+          "estMinutes": 65,
+          "quizzes": [
+            {
+              "id": "wd-system-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which technique reduces latency by serving content from edge locations?",
+                "topic": "Performance",
+                "options": ["Load balancer", "CDN", "Database index", "JWT"],
+                "answer": "CDN"
+              }
+            },
+            {
+              "id": "wd-system-q2",
+              "question": {
+                "type": "short",
+                "prompt": "Why are database indexes important?",
+                "topic": "Performance",
+                "answer": "Indexes speed up query execution by avoiding full table scans",
+                "rubric": "Credit answers explaining indexes allow fast lookups without scanning every row."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

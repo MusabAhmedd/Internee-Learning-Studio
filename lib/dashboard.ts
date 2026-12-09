@@ -26,11 +26,13 @@ export async function dashboardFor(uid: string, now = new Date()) {
     (item) => item.track === profile.track,
   );
   const lessons = modules.flatMap((item) =>
-    item.lessons.map((lesson) => ({
-      ...lesson,
-      moduleTitle: item.title,
-      moduleOrder: item.order,
-    })),
+    item.lessons
+      .filter((lesson) => !lesson.level || lesson.level === profile.level)
+      .map((lesson) => ({
+        ...lesson,
+        moduleTitle: item.title,
+        moduleOrder: item.order,
+      })),
   );
   const ids = new Set(lessons.map((lesson) => lesson.id));
   const trackMarks = marks.filter((mark) => ids.has(mark.lessonId));

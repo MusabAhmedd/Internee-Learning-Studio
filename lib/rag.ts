@@ -114,20 +114,27 @@ export async function indexCatalog() {
     .limit(240)
     .get();
   const ids = new Set(records.map((chunk) => chunk.id));
-  await database.runTransaction(async (tx) => {
-    const fresh = revisionSchema.parse((await tx.get(marker)).data());
-    if (fresh.revision !== revision)
-      throw new HttpError(
-        409,
-        "CATALOG_CHANGED",
-        "Catalog changed during indexing. Retry.",
-      );
-    for (const record of records) {
-      const { id, ...fields } = indexedChunkSchema.parse(record);
-      tx.set(database.doc(`lessons_chunks/${id}`), chunkSchema.parse(fields));
-    }
-    for (const row of old.docs) if (!ids.has(row.id)) tx.delete(row.ref);
-  });
+  const BATCH = 8;
+  for (let start = 0; start < records.length; start += BATCH) {
+    const batch = records.slice(start, start + BATCH);
+    const isLast = start + BATCH >= records.length;
+    await database.runTransaction(async (tx) => {
+      const fresh = revisionSchema.parse((await tx.get(marker)).data());
+      if (fresh.revision !== revision)
+        throw new HttpError(
+          409,
+          "CATALOG_CHANGED",
+          "Catalog changed during indexing. Retry.",
+        );
+      for (const record of batch) {
+        const { id, ...fields } = indexedChunkSchema.parse(record);
+        tx.set(database.doc(`lessons_chunks/${id}`), chunkSchema.parse(fields));
+      }
+      if (isLast) {
+        for (const row of old.docs) if (!ids.has(row.id)) tx.delete(row.ref);
+      }
+    });
+  }
   return { count: records.length, cached, model: embeddingModel() };
 }
 

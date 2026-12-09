@@ -75,6 +75,7 @@ export const lessonSchema = z.strictObject({
   content: text(30, 12_000, true),
   topics: z.array(topicSchema).min(1).max(5),
   estMinutes: minutesSchema,
+  level: levelSchema.optional(),
 });
 export const lessonPreviewSchema = lessonSchema
   .omit({ content: true })

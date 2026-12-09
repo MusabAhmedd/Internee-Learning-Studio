@@ -71,7 +71,12 @@ export async function planContext(uid: string, now = new Date()) {
   const modules = content.modules.filter(
     (item) => item.track === profile.track,
   );
-  const lessons = modules.flatMap((item) => item.lessons);
+  const lessons = modules
+    .flatMap((item) =>
+      item.lessons
+        .filter((lesson) => !lesson.level || lesson.level === profile.level)
+        .map((lesson) => ({ ...lesson, moduleTitle: item.title, moduleOrder: item.order })),
+    );
   const lessonIds = new Set(lessons.map((lesson) => lesson.id));
   const relevant = attempts.filter((row) => lessonIds.has(row.lessonId));
   const candidates = modules

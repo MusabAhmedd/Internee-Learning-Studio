@@ -1,0 +1,205 @@
+{
+  "source": "SAMPLE",
+  "modules": [
+    {
+      "id": "ds-python-basics",
+      "title": "Python Fundamentals for Data Science",
+      "order": 1,
+      "description": "Learn Python syntax, data structures, and libraries essential for data analysis.",
+      "track": "Data Science",
+      "lessons": [
+        {
+          "id": "ds-python-intro",
+          "title": "Python Basics and Data Structures",
+          "order": 1,
+          "level": "Beginner",
+          "content": "## Why Python for Data Science\nPython is the most popular language for data science because of its readable syntax and rich ecosystem of libraries like pandas, NumPy, and scikit-learn.\n\n## Variables and Data Types\nPython supports integers, floats, strings, booleans, and None. Dynamic typing means you do not declare variable types explicitly.\n\n## Lists, Dictionaries, and Sets\nLists store ordered collections, dictionaries map keys to values, and sets store unique items. Choose the right structure based on whether order, uniqueness, or lookup speed matters.\n\n## Control Flow\nUse if/elif/else for conditionals and for/while loops for iteration. List comprehensions provide a concise way to create lists.\n\n## Functions\nDefine reusable blocks with def. Parameters can have default values, and functions can return multiple values as tuples.",
+          "topics": ["Python", "Data structures", "Functions"],
+          "estMinutes": 45,
+          "quizzes": [
+            {
+              "id": "ds-py-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which Python data structure stores unique items only?",
+                "topic": "Python",
+                "options": ["List", "Set", "Dictionary", "Tuple"],
+                "answer": "Set"
+              }
+            },
+            {
+              "id": "ds-py-q2",
+              "question": {
+                "type": "short",
+                "prompt": "What is the output of type([]) in Python?",
+                "topic": "Data structures",
+                "answer": "<class 'list'>",
+                "rubric": "Credit answers identifying that an empty list is of type list."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-statistics",
+      "title": "Statistics Fundamentals",
+      "order": 2,
+      "description": "Descriptive statistics, probability, and distributions for data analysis.",
+      "track": "Data Science",
+      "lessons": [
+        {
+          "id": "ds-stats-intro",
+          "title": "Descriptive Statistics and Probability",
+          "order": 1,
+          "level": "Beginner",
+          "content": "## Measures of Central Tendency\nMean, median, and mode describe the center of a dataset. Mean is sensitive to outliers; median is robust.\n\n## Measures of Dispersion\nVariance and standard deviation quantify spread. Standard deviation is in the same units as the original data.\n\n## Probability Basics\nProbability ranges from 0 to 1. Independent events multiply; mutually exclusive events add.\n\n## Distributions\nNormal (Gaussian) distribution is symmetric and defined by mean and standard deviation. Binomial models success/failure counts.\n\n## Hypothesis Testing\nNull hypothesis assumes no effect. p-value below 0.05 typically rejects the null hypothesis.",
+          "topics": ["Statistics", "Probability", "Distributions"],
+          "estMinutes": 50,
+          "quizzes": [
+            {
+              "id": "ds-stats-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which measure is most robust to outliers?",
+                "topic": "Statistics",
+                "options": ["Mean", "Median", "Mode", "Variance"],
+                "answer": "Median"
+              }
+            },
+            {
+              "id": "ds-stats-q2",
+              "question": {
+                "type": "short",
+                "prompt": "What does a p-value below 0.05 typically indicate?",
+                "topic": "Distributions",
+                "answer": "Reject the null hypothesis",
+                "rubric": "Credit answers stating that results are statistically significant and the null hypothesis is rejected."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-sql-cleaning",
+      "title": "Data Cleaning and SQL",
+      "order": 3,
+      "description": "Handle missing values, join tables, and query data with SQL.",
+      "track": "Data Science",
+      "lessons": [
+        {
+          "id": "ds-sql-intro",
+          "title": "SQL Queries and Data Cleaning",
+          "order": 1,
+          "level": "Intermediate",
+          "content": "## SQL SELECT and Filtering\nSELECT retrieves columns. WHERE filters rows. LIKE enables pattern matching. BETWEEN selects ranges.\n\n## Joins\nINNER JOIN returns matching rows from both tables. LEFT JOIN keeps all rows from the left table. RIGHT and FULL joins handle unmatched rows.\n\n## Aggregation\nGROUP BY groups rows. COUNT, SUM, AVG, MIN, MAX summarize each group. HAVING filters groups.\n\n## Handling Missing Data\nUse COALESCE to replace NULLs. IS NULL and IS NOT NULL detect missing values. Drop or impute rows based on context.\n\n## Data Types and Casting\nCAST converts between types. Use DATE, TIMESTAMP, INTEGER, FLOAT, and TEXT appropriately.",
+          "topics": ["SQL", "Data cleaning", "Joins"],
+          "estMinutes": 55,
+          "quizzes": [
+            {
+              "id": "ds-sql-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which JOIN keeps all rows from the left table even without matches?",
+                "topic": "Joins",
+                "options": ["INNER JOIN", "LEFT JOIN", "RIGHT JOIN", "FULL JOIN"],
+                "answer": "LEFT JOIN"
+              }
+            },
+            {
+              "id": "ds-sql-q2",
+              "question": {
+                "type": "short",
+                "prompt": "How do you replace NULL values with a default in SQL?",
+                "topic": "Data cleaning",
+                "answer": "COALESCE(column, default_value)",
+                "rubric": "Credit answers mentioning COALESCE or IFNULL for replacing NULLs."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-machine-learning",
+      "title": "Machine Learning Essentials",
+      "order": 4,
+      "description": "Supervised and unsupervised learning with scikit-learn.",
+      "track": "Data Science",
+      "lessons": [
+        {
+          "id": "ds-ml-intro",
+          "title": "Supervised and Unsupervised Learning",
+          "order": 1,
+          "level": "Intermediate",
+          "content": "## Supervised Learning\nRegression predicts continuous values. Classification predicts discrete categories. Both use labeled training data.\n\n## Unsupervised Learning\nClustering groups similar data points. Dimensionality reduction reduces features. No labels are required.\n\n## Train-Test Split\nSplit data into training and testing sets (typically 80/20). Evaluate on unseen data to measure generalization.\n\n## Cross-Validation\nK-fold cross-validation splits data into k folds, training on k-1 and validating on 1, rotating through all folds.\n\n## Model Evaluation\nClassification uses accuracy, precision, recall, F1-score. Regression uses MAE, MSE, RMSE, R-squared.\n\n## Overfitting and Underfitting\nOverfitting memorizes training noise. Underfitting misses patterns. Regularization and more data help overfitting.",
+          "topics": ["Machine learning", "Scikit-learn", "Model evaluation"],
+          "estMinutes": 60,
+          "quizzes": [
+            {
+              "id": "ds-ml-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which metric is best for imbalanced classification?",
+                "topic": "Model evaluation",
+                "options": ["Accuracy", "F1-score", "MSE", "R-squared"],
+                "answer": "F1-score"
+              }
+            },
+            {
+              "id": "ds-ml-q2",
+              "question": {
+                "type": "short",
+                "prompt": "What is the purpose of a train-test split?",
+                "topic": "Machine learning",
+                "answer": "Evaluate model on unseen data",
+                "rubric": "Credit answers explaining that test data measures generalization to unseen examples."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-deep-learning",
+      "title": "Deep Learning and MLOps",
+      "order": 5,
+      "description": "Neural networks, model deployment, and ML pipeline automation.",
+      "track": "Data Science",
+      "lessons": [
+        {
+          "id": "ds-dl-intro",
+          "title": "Neural Networks and Model Deployment",
+          "order": 1,
+          "level": "Advanced",
+          "content": "## Neural Network Architecture\nInput layer receives features, hidden layers learn representations, output layer predicts. Activation functions like ReLU introduce non-linearity.\n\n## Backpropagation\nGradient descent optimizes weights by computing gradients of the loss function and propagating errors backward through the network.\n\n## Convolutional Neural Networks\nCNNs use convolutional filters to detect spatial patterns in images. Pooling reduces spatial dimensions.\n\n## Model Deployment\nPackage models as REST APIs or batch prediction services. Containerize with Docker. Monitor drift and performance in production.\n\n## MLOps\nCI/CD for models, automated retraining, experiment tracking, and model versioning keep pipelines reliable and reproducible.",
+          "topics": ["Deep learning", "MLOps", "Deployment"],
+          "estMinutes": 70,
+          "quizzes": [
+            {
+              "id": "ds-dl-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which activation function introduces non-linearity in neural networks?",
+                "topic": "Deep learning",
+                "options": ["ReLU", "Linear", "Identity", "Constant"],
+                "answer": "ReLU"
+              }
+            },
+            {
+              "id": "ds-dl-q2",
+              "question": {
+                "type": "short",
+                "prompt": "What is model drift in MLOps?",
+                "topic": "MLOps",
+                "answer": "Degradation in model performance over time due to data changes",
+                "rubric": "Credit answers explaining that production data differs from training data, causing performance degradation."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
