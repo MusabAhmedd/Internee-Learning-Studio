@@ -79,7 +79,11 @@ export const lessonSchema = z.strictObject({
 });
 export const lessonPreviewSchema = lessonSchema
   .omit({ content: true })
-  .extend({ id: idSchema });
+  .extend({
+    id: idSchema,
+    moduleTitle: text(2, 95).optional(),
+    moduleOrder: orderSchema.optional(),
+  });
 export const modulePreviewSchema = moduleSchema.extend({
   id: idSchema,
   lessons: z.array(lessonPreviewSchema).max(8),
