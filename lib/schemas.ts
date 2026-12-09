@@ -85,7 +85,7 @@ export const modulePreviewSchema = moduleSchema.extend({
   lessons: z.array(lessonPreviewSchema).max(8),
 });
 export const catalogSchema = z.strictObject({
-  modules: z.array(modulePreviewSchema).max(12),
+  modules: z.array(modulePreviewSchema).max(25),
 });
 export const lessonResponseSchema = z.strictObject({
   lesson: lessonSchema.extend({ id: idSchema }),

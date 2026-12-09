@@ -1,0 +1,739 @@
+{
+  "source": "SAMPLE",
+  "modules": [
+    {
+      "id": "m-prompt-engineering",
+      "title": "Prompt engineering",
+      "order": 1,
+      "description": "Write prompts that make the task, the boundaries, and the desired output clear.",
+      "track": "Generative AI",
+      "lessons": [
+        {
+          "id": "prompt-patterns",
+          "title": "Prompt anatomy & reusable patterns",
+          "order": 1,
+          "content": "## Anatomy of a useful prompt\nA useful prompt states the task, gives the context needed to do it, and names the desired output format. A concrete instruction like “Return three bullet points for a beginner” is more testable than “Make this good.” Constraints describe what not to do and how much to produce.\n\n## Few-shot examples\nFew-shot prompting includes a small number of input–output examples. Use examples to demonstrate the pattern or format, not to sneak in extra rules. Choose a normal case and one edge case so the model sees how the format holds up when input is unusual.\n\n## Delimiters and untrusted input\nDelimiters mark where reference data begins and ends. The trusted system message defines what the application does; user text and attached documents stay in an untrusted data field. Delimiters help the model see the boundary but do not replace validation and permissions.\n\n## Iterating with a rubric\nChange one part of the prompt at a time, then compare it on the same test cases. An explicit rubric can score whether a response matches the requested format and stays within the available evidence.",
+          "topics": ["Prompt engineering"],
+          "estMinutes": 25,
+          "quizzes": [
+            {
+              "id": "q-01",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which prompt element states what shape the answer should take?",
+                "topic": "Prompt engineering",
+                "options": ["Output format", "Sampling temperature", "Authentication header"],
+                "answer": "Output format"
+              }
+            },
+            {
+              "id": "q-02",
+              "question": {
+                "type": "short",
+                "prompt": "Why supply a few input–output examples?",
+                "topic": "Prompt engineering",
+                "answer": "To demonstrate the desired pattern or format.",
+                "rubric": "Credit answers explaining that examples show the expected structure or behavior; a vague claim that they improve everything is insufficient."
+              }
+            },
+            {
+              "id": "q-03",
+              "question": {
+                "type": "mcq",
+                "prompt": "Where should a document supplied by a learner go?",
+                "topic": "Prompt engineering",
+                "options": ["An untrusted data field", "Ahead of trusted application rules", "The API key field"],
+                "answer": "An untrusted data field"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m-llm-apis",
+      "title": "LLM APIs",
+      "order": 2,
+      "description": "Work with messages, structured responses, streaming, and safe failure recovery.",
+      "track": "Generative AI",
+      "lessons": [
+        {
+          "id": "llm-apis",
+          "title": "Structured outputs with LLM APIs",
+          "order": 1,
+          "content": "## Server-side requests\nAn application keeps model credentials on its server. The browser sends a bounded request to the server, which checks the learner’s session and quota before calling the API. Never put private provider credentials in public JavaScript.\n\n## JSON schema and validation\nStructured output asks the provider for JSON matching a declared schema. A JSON schema can specify property names and expected types. Always validate the returned object on the server, and separately check business rules such as whether an ID exists.\n\n## Streaming and first token\nA streaming response sends small chunks as the model generates text. Time to first token measures how long the learner waits before seeing the first usable text, not how long the entire response takes. A stream should handle interruption and show incomplete output as such.\n\n## Timeout, retry, and backoff\nRetry transient failures such as rate limits or temporary server errors with bounded exponential backoff and jitter. Avoid retrying invalid credentials or malformed requests. After streaming has shown text, do not silently replay the request.",
+          "topics": ["LLM APIs"],
+          "estMinutes": 35,
+          "quizzes": [
+            {
+              "id": "q-01",
+              "question": {
+                "type": "mcq",
+                "prompt": "What still needs checking after a response matches a JSON schema?",
+                "topic": "LLM APIs",
+                "options": ["Business rules such as whether IDs exist", "Only the font size", "Nothing at all"],
+                "answer": "Business rules such as whether IDs exist"
+              }
+            },
+            {
+              "id": "q-02",
+              "question": {
+                "type": "short",
+                "prompt": "What does time to first token measure?",
+                "topic": "LLM APIs",
+                "answer": "Time until the first usable response text is visible.",
+                "rubric": "Require the delay to the first generated text, not the full response time."
+              }
+            },
+            {
+              "id": "q-03",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which error is a good candidate for bounded retry?",
+                "topic": "LLM APIs",
+                "options": ["A transient rate limit", "A revoked credential", "An invalid schema"],
+                "answer": "A transient rate limit"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m-rag",
+      "title": "Retrieval-augmented generation",
+      "order": 3,
+      "description": "Find useful evidence in lesson material before generating an answer.",
+      "track": "Generative AI",
+      "lessons": [
+        {
+          "id": "rag",
+          "title": "Grounding answers with RAG",
+          "order": 1,
+          "content": "## Retrieval before generation\nRetrieval-augmented generation (RAG) looks up passages related to a question before a model writes an answer. The application sends only the most relevant retrieved passages, along with the question, so the answer can draw on the lesson rather than general recall. Retrieval finds evidence; generation explains it.\n\n## Chunking for retrieval\nChunking breaks a lesson into smaller sections for retrieval. Start with headings so each chunk keeps a coherent idea. Pick a size that balances useful context with precise matching: very large chunks add noise, while very small ones can lose the explanation around a term.\n\n## Embeddings and cosine similarity\nAn embedding maps text to a numeric vector. Compare a query embedding with stored chunk embeddings from the same model. Cosine similarity uses the angle between vectors to rank candidate chunks; it is not proof that a passage supports a claim.\n\n## Citations and abstention\nKeep each chunk identifier next to its source section. A citation should link to real evidence for the answer; the server can reject citation IDs that were not retrieved. If the passages do not cover the question, politely abstain rather than inventing an answer or a source.",
+          "topics": ["RAG"],
+          "estMinutes": 40,
+          "quizzes": [
+            {
+              "id": "q-01",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which step finds relevant lesson sections before an answer is written?",
+                "topic": "RAG",
+                "options": ["Retrieval", "Generation", "Grading"],
+                "answer": "Retrieval"
+              }
+            },
+            {
+              "id": "q-02",
+              "question": {
+                "type": "short",
+                "prompt": "Why keep a chunk identifier next to its source section?",
+                "topic": "RAG",
+                "answer": "To cite the exact source section.",
+                "rubric": "Credit an answer that connects the identifier to verifiable source location or traceable citations."
+              }
+            },
+            {
+              "id": "q-03",
+              "question": {
+                "type": "mcq",
+                "prompt": "What should the tutor do when no passage supports an answer?",
+                "topic": "RAG",
+                "options": ["Say the lesson does not cover it", "Invent a citation", "Select a random chunk"],
+                "answer": "Say the lesson does not cover it"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m-langchain",
+      "title": "LangChain workflows",
+      "order": 4,
+      "description": "Understand how a retriever, prompt, model, and parser compose into a chain.",
+      "track": "Generative AI",
+      "lessons": [
+        {
+          "id": "langchain",
+          "title": "Composable chains and retrievers",
+          "order": 1,
+          "content": "## Runnable composition\nA runnable pipeline composes clearly defined steps. A retriever looks up evidence, a prompt template formats context, a model writes the response, and a parser checks the output. Typed inputs and outputs help you test each step independently.\n\n## Retrievers and document metadata\nA retriever accepts a search query and returns relevant documents or passages. Store document metadata such as source IDs for traceability. Filtering by lesson before ranking keeps the search inside the selected lesson.\n\n## Testing each stage\nTest a chain with fixed input and known evidence. If the final answer fails, inspect intermediate results to see whether retrieval missed the evidence or the generation step misused it. Keep interfaces stable so a model or retriever can be swapped without rewriting the chain.",
+          "topics": ["LangChain"],
+          "estMinutes": 35,
+          "quizzes": [
+            {
+              "id": "q-01",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which component returns relevant passages for a search query?",
+                "topic": "LangChain",
+                "options": ["Retriever", "Output parser", "Prompt template"],
+                "answer": "Retriever"
+              }
+            },
+            {
+              "id": "q-02",
+              "question": {
+                "type": "short",
+                "prompt": "Why keep source metadata with documents?",
+                "topic": "LangChain",
+                "answer": "To trace a passage back to its source.",
+                "rubric": "Require reference to traceability, section IDs, or citations."
+              }
+            },
+            {
+              "id": "q-03",
+              "question": {
+                "type": "mcq",
+                "prompt": "What helps locate a failure inside a chain?",
+                "topic": "LangChain",
+                "options": ["Inspecting intermediate results", "Removing all tests", "Changing every component at once"],
+                "answer": "Inspecting intermediate results"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m-evaluation",
+      "title": "AI evaluation",
+      "order": 5,
+      "description": "Measure groundedness, failures, and latency with a labelled set.",
+      "track": "Generative AI",
+      "lessons": [
+        {
+          "id": "evaluation",
+          "title": "Evaluating grounded answers",
+          "order": 1,
+          "content": "## Labelled evaluation cases\nBuild a labelled evaluation set with a clear expected outcome for each case. Include realistic in-scope questions and off-topic questions. Keep development examples separate from an independent test set when estimating real generalization.\n\n## Citation correctness\nCitation correctness asks whether the cited section actually supports the response. An existing citation ID is only a structural check. Human reviewers can also check claim support, which requires reading the section and the answer together.\n\n## Latency percentiles\nA median describes a typical run, while the 95th percentile highlights slow requests. Label the environment and warm-up conditions when reporting latency. Keep diagnostic outcomes and failures rather than reporting only successful runs.",
+          "topics": ["Evaluation"],
+          "estMinutes": 30,
+          "quizzes": [
+            {
+              "id": "q-01",
+              "question": {
+                "type": "mcq",
+                "prompt": "What is stronger evidence than checking a citation ID exists?",
+                "topic": "Evaluation",
+                "options": ["Checking that the cited section supports the claim", "Counting punctuation", "Measuring only total tokens"],
+                "answer": "Checking that the cited section supports the claim"
+              }
+            },
+            {
+              "id": "q-02",
+              "question": {
+                "type": "short",
+                "prompt": "Why report a high latency percentile?",
+                "topic": "Evaluation",
+                "answer": "To show slow-tail requests that an average can hide.",
+                "rubric": "Credit references to slower cases or tail experience."
+              }
+            },
+            {
+              "id": "q-03",
+              "question": {
+                "type": "mcq",
+                "prompt": "What belongs in a tutor evaluation set?",
+                "topic": "Evaluation",
+                "options": ["In-scope and off-topic questions", "Only past successes", "User credentials"],
+                "answer": "In-scope and off-topic questions"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m-deployment",
+      "title": "Deployment",
+      "order": 6,
+      "description": "Ship your learning tool with health checks, quotas, and a rollback plan.",
+      "track": "Generative AI",
+      "lessons": [
+        {
+          "id": "deployment",
+          "title": "Shipping an AI application",
+          "order": 1,
+          "content": "## Environments and secrets\nSeparate local development, staging, and production environments. Store credentials in platform environment variables or a secrets manager. Values compiled into public browser bundles are not secrets. Configure each environment independently and rotate credentials when exposed.\n\n## Health and observability\nA health check reports whether the application is running; readiness can additionally test a required dependency. Log model, token usage, outcome, and latency without including sensitive prompts or identity tokens.\n\n## Guardrails and rollback\nPer-user quotas and token caps protect the budget. Publish tested changes with a version you can roll back to if errors increase. After release, watch failure rates and latency so you can catch regressions before they spread.",
+          "topics": ["Deployment"],
+          "estMinutes": 30,
+          "quizzes": [
+            {
+              "id": "q-01",
+              "question": {
+                "type": "mcq",
+                "prompt": "Where should private provider credentials be set?",
+                "topic": "Deployment",
+                "options": ["Server environment variables", "Client bundle", "Browser console"],
+                "answer": "Server environment variables"
+              }
+            },
+            {
+              "id": "q-02",
+              "question": {
+                "type": "short",
+                "prompt": "How does readiness differ from a basic health check?",
+                "topic": "Deployment",
+                "answer": "Readiness checks whether required dependencies are available.",
+                "rubric": "Credit references to ability to serve requests or checking required dependencies."
+              }
+            },
+            {
+              "id": "q-03",
+              "question": {
+                "type": "mcq",
+                "prompt": "What helps limit unexpected model spend?",
+                "topic": "Deployment",
+                "options": ["Per-user quotas and token caps", "Printing keys in logs", "Removing request limits"],
+                "answer": "Per-user quotas and token caps"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-python-basics",
+      "title": "Python Fundamentals for Data Science",
+      "order": 1,
+      "description": "Learn Python syntax, data structures, and libraries essential for data analysis.",
+      "track": "Data Science",
+      "lessons": [
+        {
+          "id": "ds-python-intro",
+          "title": "Python Basics and Data Structures",
+          "order": 1,
+          "level": "Beginner",
+          "content": "## Why Python for Data Science\nPython is the most popular language for data science because of its readable syntax and rich ecosystem of libraries like pandas, NumPy, and scikit-learn.\n\n## Variables and Data Types\nPython supports integers, floats, strings, booleans, and None. Dynamic typing means you do not declare variable types explicitly.\n\n## Lists, Dictionaries, and Sets\nLists store ordered collections, dictionaries map keys to values, and sets store unique items. Choose the right structure based on whether order, uniqueness, or lookup speed matters.\n\n## Control Flow\nUse if/elif/else for conditionals and for/while loops for iteration. List comprehensions provide a concise way to create lists.\n\n## Functions\nDefine reusable blocks with def. Parameters can have default values, and functions can return multiple values as tuples.",
+          "topics": ["Python", "Data structures", "Functions"],
+          "estMinutes": 45,
+          "quizzes": [
+            {
+              "id": "ds-py-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which Python data structure stores unique items only?",
+                "topic": "Python",
+                "options": ["List", "Set", "Dictionary", "Tuple"],
+                "answer": "Set"
+              }
+            },
+            {
+              "id": "ds-py-q2",
+              "question": {
+                "type": "short",
+                "prompt": "What is the output of type([]) in Python?",
+                "topic": "Data structures",
+                "answer": "<class 'list'>",
+                "rubric": "Credit answers identifying that an empty list is of type list."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-statistics",
+      "title": "Statistics Fundamentals",
+      "order": 2,
+      "description": "Descriptive statistics, probability, and distributions for data analysis.",
+      "track": "Data Science",
+      "lessons": [
+        {
+          "id": "ds-stats-intro",
+          "title": "Descriptive Statistics and Probability",
+          "order": 1,
+          "level": "Beginner",
+          "content": "## Measures of Central Tendency\nMean, median, and mode describe the center of a dataset. Mean is sensitive to outliers; median is robust.\n\n## Measures of Dispersion\nVariance and standard deviation quantify spread. Standard deviation is in the same units as the original data.\n\n## Probability Basics\nProbability ranges from 0 to 1. Independent events multiply; mutually exclusive events add.\n\n## Distributions\nNormal (Gaussian) distribution is symmetric and defined by mean and standard deviation. Binomial models success/failure counts.\n\n## Hypothesis Testing\nNull hypothesis assumes no effect. p-value below 0.05 typically rejects the null hypothesis.",
+          "topics": ["Statistics", "Probability", "Distributions"],
+          "estMinutes": 50,
+          "quizzes": [
+            {
+              "id": "ds-stats-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which measure is most robust to outliers?",
+                "topic": "Statistics",
+                "options": ["Mean", "Median", "Mode", "Variance"],
+                "answer": "Median"
+              }
+            },
+            {
+              "id": "ds-stats-q2",
+              "question": {
+                "type": "short",
+                "prompt": "What does a p-value below 0.05 typically indicate?",
+                "topic": "Distributions",
+                "answer": "Reject the null hypothesis",
+                "rubric": "Credit answers stating that results are statistically significant and the null hypothesis is rejected."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-sql-cleaning",
+      "title": "Data Cleaning and SQL",
+      "order": 3,
+      "description": "Handle missing values, join tables, and query data with SQL.",
+      "track": "Data Science",
+      "lessons": [
+        {
+          "id": "ds-sql-intro",
+          "title": "SQL Queries and Data Cleaning",
+          "order": 1,
+          "level": "Intermediate",
+          "content": "## SQL SELECT and Filtering\nSELECT retrieves columns. WHERE filters rows. LIKE enables pattern matching. BETWEEN selects ranges.\n\n## Joins\nINNER JOIN returns matching rows from both tables. LEFT JOIN keeps all rows from the left table. RIGHT and FULL joins handle unmatched rows.\n\n## Aggregation\nGROUP BY groups rows. COUNT, SUM, AVG, MIN, MAX summarize each group. HAVING filters groups.\n\n## Handling Missing Data\nUse COALESCE to replace NULLs. IS NULL and IS NOT NULL detect missing values. Drop or impute rows based on context.\n\n## Data Types and Casting\nCAST converts between types. Use DATE, TIMESTAMP, INTEGER, FLOAT, and TEXT appropriately.",
+          "topics": ["SQL", "Data cleaning", "Joins"],
+          "estMinutes": 55,
+          "quizzes": [
+            {
+              "id": "ds-sql-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which JOIN keeps all rows from the left table even without matches?",
+                "topic": "Joins",
+                "options": ["INNER JOIN", "LEFT JOIN", "RIGHT JOIN", "FULL JOIN"],
+                "answer": "LEFT JOIN"
+              }
+            },
+            {
+              "id": "ds-sql-q2",
+              "question": {
+                "type": "short",
+                "prompt": "How do you replace NULL values with a default in SQL?",
+                "topic": "Data cleaning",
+                "answer": "COALESCE(column, default_value)",
+                "rubric": "Credit answers mentioning COALESCE or IFNULL for replacing NULLs."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-machine-learning",
+      "title": "Machine Learning Essentials",
+      "order": 4,
+      "description": "Supervised and unsupervised learning with scikit-learn.",
+      "track": "Data Science",
+      "lessons": [
+        {
+          "id": "ds-ml-intro",
+          "title": "Supervised and Unsupervised Learning",
+          "order": 1,
+          "level": "Intermediate",
+          "content": "## Supervised Learning\nRegression predicts continuous values. Classification predicts discrete categories. Both use labeled training data.\n\n## Unsupervised Learning\nClustering groups similar data points. Dimensionality reduction reduces features. No labels are required.\n\n## Train-Test Split\nSplit data into training and testing sets (typically 80/20). Evaluate on unseen data to measure generalization.\n\n## Cross-Validation\nK-fold cross-validation splits data into k folds, training on k-1 and validating on 1, rotating through all folds.\n\n## Model Evaluation\nClassification uses accuracy, precision, recall, F1-score. Regression uses MAE, MSE, RMSE, R-squared.\n\n## Overfitting and Underfitting\nOverfitting memorizes training noise. Underfitting misses patterns. Regularization and more data help overfitting.",
+          "topics": ["Machine learning", "Scikit-learn", "Model evaluation"],
+          "estMinutes": 60,
+          "quizzes": [
+            {
+              "id": "ds-ml-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which metric is best for imbalanced classification?",
+                "topic": "Model evaluation",
+                "options": ["Accuracy", "F1-score", "MSE", "R-squared"],
+                "answer": "F1-score"
+              }
+            },
+            {
+              "id": "ds-ml-q2",
+              "question": {
+                "type": "short",
+                "prompt": "What is the purpose of a train-test split?",
+                "topic": "Machine learning",
+                "answer": "Evaluate model on unseen data",
+                "rubric": "Credit answers explaining that test data measures generalization to unseen examples."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-deep-learning",
+      "title": "Deep Learning and MLOps",
+      "order": 5,
+      "description": "Neural networks, model deployment, and ML pipeline automation.",
+      "track": "Data Science",
+      "lessons": [
+        {
+          "id": "ds-dl-intro",
+          "title": "Neural Networks and Model Deployment",
+          "order": 1,
+          "level": "Advanced",
+          "content": "## Neural Network Architecture\nInput layer receives features, hidden layers learn representations, output layer predicts. Activation functions like ReLU introduce non-linearity.\n\n## Backpropagation\nGradient descent optimizes weights by computing gradients of the loss function and propagating errors backward through the network.\n\n## Convolutional Neural Networks\nCNNs use convolutional filters to detect spatial patterns in images. Pooling reduces spatial dimensions.\n\n## Model Deployment\nPackage models as REST APIs or batch prediction services. Containerize with Docker. Monitor drift and performance in production.\n\n## MLOps\nCI/CD for models, automated retraining, experiment tracking, and model versioning keep pipelines reliable and reproducible.",
+          "topics": ["Deep learning", "MLOps", "Deployment"],
+          "estMinutes": 70,
+          "quizzes": [
+            {
+              "id": "ds-dl-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which activation function introduces non-linearity in neural networks?",
+                "topic": "Deep learning",
+                "options": ["ReLU", "Linear", "Identity", "Constant"],
+                "answer": "ReLU"
+              }
+            },
+            {
+              "id": "ds-dl-q2",
+              "question": {
+                "type": "short",
+                "prompt": "What is model drift in MLOps?",
+                "topic": "MLOps",
+                "answer": "Degradation in model performance over time due to data changes",
+                "rubric": "Credit answers explaining that production data differs from training data, causing performance degradation."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wd-html-css",
+      "title": "HTML and CSS Fundamentals",
+      "order": 1,
+      "description": "Structure web pages with HTML and style them with CSS.",
+      "track": "Web Development",
+      "lessons": [
+        {
+          "id": "wd-html-intro",
+          "title": "HTML Structure and Semantics",
+          "order": 1,
+          "level": "Beginner",
+          "content": "## HTML Document Structure\nEvery HTML page starts with a doctype declaration, followed by html, head, and body elements. The head contains metadata; the body contains visible content.\n\n## Semantic Elements\nUse header, nav, main, section, article, aside, and footer to describe content structure. Semantic HTML improves accessibility and SEO.\n\n## Forms and Inputs\nform elements wrap input, select, textarea, and button. Labels associate text with inputs for accessibility. Use type attributes for validation.\n\n## Links and Images\nAnchor tags create hyperlinks. Image tags embed pictures with alt text for screen readers. Use relative or absolute URLs.\n\n## Lists and Tables\nOrdered and unordered lists organize items. Tables display tabular data with rows and cells. Use th for headers and scope for association.",
+          "topics": ["HTML", "Semantics", "Forms"],
+          "estMinutes": 40,
+          "quizzes": [
+            {
+              "id": "wd-html-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which HTML element is semantically correct for a page footer?",
+                "topic": "HTML",
+                "options": ["<div>", "<footer>", "<section>", "<span>"],
+                "answer": "<footer>"
+              }
+            },
+            {
+              "id": "wd-html-q2",
+              "question": {
+                "type": "short",
+                "prompt": "What attribute provides alternative text for images?",
+                "topic": "HTML",
+                "answer": "alt",
+                "rubric": "Credit answers identifying the alt attribute on img tags."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wd-css-styling",
+      "title": "CSS Styling and Layout",
+      "order": 2,
+      "description": "Style pages with selectors, box model, flexbox, and responsive design.",
+      "track": "Web Development",
+      "lessons": [
+        {
+          "id": "wd-css-intro",
+          "title": "CSS Selectors and Box Model",
+          "order": 1,
+          "level": "Beginner",
+          "content": "## CSS Selectors\nType selectors target elements. Class selectors use dots. ID selectors use hashes. Attribute selectors match element attributes.\n\n## Box Model\nEvery element has content, padding, border, and margin. Total width equals content plus padding plus border plus margin.\n\n## Display Values\nblock elements take full width. inline elements flow with text. inline-block combines both. none removes elements from layout.\n\n## Flexbox Container\ndisplay: flex enables flexbox. justify-content aligns items horizontally. align-items aligns items vertically. flex-wrap controls wrapping.\n\n## Responsive Design\nMedia queries apply styles based on viewport size. Use max-width for images. Relative units (rem, em, %) scale better than fixed pixels.",
+          "topics": ["CSS", "Flexbox", "Responsive design"],
+          "estMinutes": 45,
+          "quizzes": [
+            {
+              "id": "wd-css-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which CSS property centers flex items horizontally?",
+                "topic": "CSS",
+                "options": ["align-items", "justify-content", "flex-direction", "flex-wrap"],
+                "answer": "justify-content"
+              }
+            },
+            {
+              "id": "wd-css-q2",
+              "question": {
+                "type": "short",
+                "prompt": "What does the CSS box model include?",
+                "topic": "CSS",
+                "answer": "Content, padding, border, and margin",
+                "rubric": "Credit answers listing all four box model components."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wd-javascript",
+      "title": "JavaScript and DOM Manipulation",
+      "order": 2,
+      "description": "Add interactivity with JavaScript and manipulate the DOM.",
+      "track": "Web Development",
+      "lessons": [
+        {
+          "id": "wd-js-intro",
+          "title": "JavaScript Basics and DOM",
+          "order": 1,
+          "level": "Beginner",
+          "content": "## Variables and Types\nUse const for values that never change, let for reassignment, and avoid var. JavaScript has dynamic types: string, number, boolean, null, undefined, object, symbol.\n\n## Functions and Arrow Functions\nfunction declarations are hoisted. Arrow functions have concise syntax and lexical this binding.\n\n## DOM Selection\ndocument.getElementById, querySelector, and querySelectorAll select elements. querySelector supports CSS selectors.\n\n## Event Listeners\naddEventListener attaches handlers for click, submit, change, and other events. Use preventDefault to stop form submissions.\n\n## DOM Manipulation\ncreateElement creates new elements. appendChild and insertBefore add them. textContent and innerHTML modify content. classList toggles classes.",
+          "topics": ["JavaScript", "DOM", "Events"],
+          "estMinutes": 50,
+          "quizzes": [
+            {
+              "id": "wd-js-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which method selects the first element matching a CSS selector?",
+                "topic": "DOM",
+                "options": ["getElementsByClassName", "querySelector", "getElementsByTagName", "getElementsByName"],
+                "answer": "querySelector"
+              }
+            },
+            {
+              "id": "wd-js-q2",
+              "question": {
+                "type": "short",
+                "prompt": "What is the difference between const and let?",
+                "topic": "JavaScript",
+                "answer": "const cannot be reassigned; let can be reassigned",
+                "rubric": "Credit answers explaining that const creates read-only bindings while let allows reassignment."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wd-react",
+      "title": "React and Modern Frontend",
+      "order": 3,
+      "description": "Build component-based user interfaces with React.",
+      "track": "Web Development",
+      "lessons": [
+        {
+          "id": "wd-react-intro",
+          "title": "React Components and Hooks",
+          "order": 1,
+          "level": "Intermediate",
+          "content": "## Components\nReact components are JavaScript functions that return JSX. They can be reused and composed to build complex UIs.\n\n## Props\nProps pass data from parent to child components. Props are read-only. Use prop drilling for simple state sharing.\n\n## State with useState\nuseState declares component state. The setter function triggers re-renders when called with a new value.\n\n## Effects with useEffect\nuseEffect runs side effects after render. Dependencies array controls when the effect re-runs. Empty array runs once on mount.\n\n## Event Handling\nJSX event handlers use camelCase (onClick, onChange). Pass functions, not results. Use e.preventDefault() for forms.",
+          "topics": ["React", "Hooks", "Components"],
+          "estMinutes": 55,
+          "quizzes": [
+            {
+              "id": "wd-react-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which hook manages component state?",
+                "topic": "Hooks",
+                "options": ["useEffect", "useState", "useRef", "useContext"],
+                "answer": "useState"
+              }
+            },
+            {
+              "id": "wd-react-q2",
+              "question": {
+                "type": "short",
+                "prompt": "Are props mutable in React?",
+                "topic": "Components",
+                "answer": "No, props are read-only",
+                "rubric": "Credit answers stating that props are immutable and should not be modified by child components."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wd-nodejs",
+      "title": "Node.js and Backend APIs",
+      "order": 4,
+      "description": "Build server-side applications and REST APIs with Node.js.",
+      "track": "Web Development",
+      "lessons": [
+        {
+          "id": "wd-node-intro",
+          "title": "Node.js and Express APIs",
+          "order": 1,
+          "level": "Intermediate",
+          "content": "## Node.js Runtime\nNode.js runs JavaScript outside the browser using the V8 engine. It is single-threaded with an event loop for non-blocking I/O.\n\n## Express Framework\nExpress simplifies routing, middleware, and request/response handling. app.get, app.post, app.put, app.delete define routes.\n\n## Middleware\nMiddleware functions have access to req, res, and next. They can modify requests, end responses, or pass control to the next handler.\n\n## REST API Design\nUse HTTP methods correctly: GET to read, POST to create, PUT to update, DELETE to remove. Return appropriate status codes (200, 201, 400, 404, 500).\n\n## Environment Variables\nStore secrets like database URLs and API keys in .env files. Access them with process.env. Never commit secrets to version control.",
+          "topics": ["Node.js", "Express", "REST APIs"],
+          "estMinutes": 60,
+          "quizzes": [
+            {
+              "id": "wd-node-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which HTTP method creates a new resource?",
+                "topic": "REST APIs",
+                "options": ["GET", "POST", "PUT", "DELETE"],
+                "answer": "POST"
+              }
+            },
+            {
+              "id": "wd-node-q2",
+              "question": {
+                "type": "short",
+                "prompt": "What does middleware do in Express?",
+                "topic": "Express",
+                "answer": "Functions that process req/res before route handlers",
+                "rubric": "Credit answers explaining middleware intercepts requests and can modify, respond, or pass to next."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wd-system-design",
+      "title": "System Design and Performance",
+      "order": 5,
+      "description": "Architect scalable web applications and optimize performance.",
+      "track": "Web Development",
+      "lessons": [
+        {
+          "id": "wd-system-intro",
+          "title": "Scalable Architecture and Performance",
+          "order": 1,
+          "level": "Advanced",
+          "content": "## Caching\nClient-side, CDN, and server-side caching reduce latency. Use appropriate cache headers (Cache-Control, ETag) for efficient invalidation.\n\n## Load Balancing\nDistribute traffic across multiple servers using round-robin, least connections, or IP hash. Health checks remove unhealthy instances.\n\n## Database Optimization\nIndex frequently queried columns. Use EXPLAIN to analyze queries. Consider read replicas for read-heavy workloads.\n\n## Authentication and Authorization\nJWTs encode claims in tokens. OAuth enables third-party login. RBAC controls access based on roles. Validate tokens on every request.\n\n## Monitoring and Observability\nLogs, metrics, and traces help debug issues. Structured logging and distributed tracing are essential for microservices.",
+          "topics": ["System design", "Performance", "Security"],
+          "estMinutes": 65,
+          "quizzes": [
+            {
+              "id": "wd-system-q1",
+              "question": {
+                "type": "mcq",
+                "prompt": "Which technique reduces latency by serving content from edge locations?",
+                "topic": "Performance",
+                "options": ["Load balancer", "CDN", "Database index", "JWT"],
+                "answer": "CDN"
+              }
+            },
+            {
+              "id": "wd-system-q2",
+              "question": {
+                "type": "short",
+                "prompt": "Why are database indexes important?",
+                "topic": "Performance",
+                "answer": "Indexes speed up query execution by avoiding full table scans",
+                "rubric": "Credit answers explaining indexes allow fast lookups without scanning every row."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

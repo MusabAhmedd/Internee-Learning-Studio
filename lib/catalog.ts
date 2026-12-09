@@ -26,7 +26,7 @@ const bundleModule = moduleSchema
 export const bundleSchema = z
   .strictObject({
     source: sourceSchema,
-    modules: z.array(bundleModule).min(1).max(12),
+    modules: z.array(bundleModule).min(1).max(25),
   })
   .superRefine((bundle, ctx) => {
     const ids = bundle.modules.flatMap((module) => [
@@ -79,7 +79,7 @@ export async function listCatalog() {
   const snapshot = await database
     .collection("modules")
     .orderBy("order")
-    .limit(12)
+    .limit(25)
     .get();
   const modules = await Promise.all(
     snapshot.docs.map(async (moduleDoc) => {
