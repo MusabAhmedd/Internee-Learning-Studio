@@ -79,29 +79,34 @@ export async function planContext(uid: string, now = new Date()) {
     );
   const lessonIds = new Set(lessons.map((lesson) => lesson.id));
   const relevant = attempts.filter((row) => lessonIds.has(row.lessonId));
-  const candidates = modules
-    .flatMap((item) =>
-      item.lessons.map((lesson, index): PlanCandidate => {
-        const rows = relevant
-          .filter((attempt) => attempt.lessonId === lesson.id)
-          .slice(0, 5);
-        return {
-          id: lesson.id,
-          title: lesson.title,
-          estMinutes: lesson.estMinutes,
-          prerequisites: item.lessons.slice(0, index).map((row) => row.id),
-          completed: completed.has(lesson.id),
-          score: rows.length
-            ? rows.filter((row) => row.correct).length / rows.length
-            : null,
-        };
-      }),
-    )
-    .sort(
-      (a, b) =>
-        Number(b.score !== null && b.score < 0.6) -
-        Number(a.score !== null && a.score < 0.6),
+  const candidates = lessons.map((lesson): PlanCandidate => {
+    const modIndex = modules.findIndex((item) =>
+      item.lessons.some((row) => row.id === lesson.id),
     );
+    const mod = modules[modIndex];
+    const modLessons = mod.lessons.filter(
+      (row) => !row.level || row.level === profile.level,
+    );
+    const lessonIndex = modLessons.findIndex((row) => row.id === lesson.id);
+    const rows = relevant
+      .filter((attempt) => attempt.lessonId === lesson.id)
+      .slice(0, 5);
+    return {
+      id: lesson.id,
+      title: lesson.title,
+      estMinutes: lesson.estMinutes,
+      prerequisites: modLessons.slice(0, lessonIndex).map((row) => row.id),
+      completed: completed.has(lesson.id),
+      score: rows.length
+        ? rows.filter((row) => row.correct).length / rows.length
+        : null,
+    };
+  })
+  .sort(
+    (a, b) =>
+      Number(b.score !== null && b.score < 0.6) -
+      Number(a.score !== null && a.score < 0.6),
+  );
   const dates = weekDates(now, profile.timeZone);
   const today = dates[0];
   let reason: z.infer<typeof planStatusSchema>["reason"] = null;
