@@ -58,7 +58,7 @@ function StudyPlan({ context }: { context: Workspace }) {
               <p>
                 {data.provider === "demo"
                   ? "SAMPLE · local planner"
-                  : "Personalized with Gemini"}{" "}
+                  : "Personalized with Cloudflare AI"}{" "}
                 · Dates in {context.profile.timeZone}
                 {data.reason ? ` · ${labelFor[data.reason]}` : ""}
               </p>

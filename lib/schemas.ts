@@ -174,7 +174,7 @@ export const chatSchema = z.strictObject({
 });
 export const chatViewSchema = chatSchema
   .pick({ messages: true })
-  .extend({ provider: z.enum(["demo", "gemini"]) });
+  .extend({ provider: z.enum(["demo", "gemini", "cloudflare"]) });
 export const textFrameSchema = z.strictObject({
   type: z.literal("delta"),
   text: z.string().min(1).max(4500),
@@ -224,7 +224,7 @@ export const quizPublicSchema = z.strictObject({
     )
     .min(1)
     .max(3),
-  provider: z.enum(["demo", "gemini"]),
+  provider: z.enum(["demo", "gemini", "cloudflare"]),
 });
 export const attemptSchema = z.strictObject({
   uid: uidSchema,
@@ -300,7 +300,7 @@ export const planStatusSchema = z.strictObject({
     .nullable(),
   lessons: z.array(lessonPreviewSchema).max(24),
   budgetMinutes: z.number().int().nonnegative(),
-  provider: z.enum(["demo", "gemini"]),
+  provider: z.enum(["demo", "gemini", "cloudflare"]),
 });
 export type PlanRecord = z.infer<typeof planRecordSchema>;
 export type Plan = z.infer<typeof planSchema>;
@@ -357,7 +357,7 @@ export const summarySchema = z.strictObject({
     .optional(),
   text: text(4, 800, true),
   createdAt: timestampSchema,
-  provider: z.enum(["demo", "gemini"]),
+  provider: z.enum(["demo", "gemini", "cloudflare"]),
 });
 export const summaryResponseSchema = z.strictObject({
   summary: summarySchema.nullable(),
