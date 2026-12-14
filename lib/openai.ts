@@ -64,9 +64,10 @@ function cloudflare() {
   }));
 }
 function configuredModel(setting: "CHAT_MODEL" | "EMBED_MODEL") {
-  const model =
-    process.env[setting === "CHAT_MODEL" ? "OPENAI_CHAT_MODEL" : "OPENAI_EMBED_MODEL"] ??
-    process.env[setting === "CHAT_MODEL" ? "CLOUDFLARE_CHAT_MODEL" : "CLOUDFLARE_EMBED_MODEL"];
+  const mode = aiMode();
+  const model = mode === "cloudflare"
+    ? process.env[setting === "CHAT_MODEL" ? "CLOUDFLARE_CHAT_MODEL" : "CLOUDFLARE_EMBED_MODEL"]
+    : process.env[setting === "CHAT_MODEL" ? "OPENAI_CHAT_MODEL" : "OPENAI_EMBED_MODEL"];
   if (!model || !/^[a-zA-Z0-9._\-/@]+$/.test(model))
     throw new HttpError(
       503,
