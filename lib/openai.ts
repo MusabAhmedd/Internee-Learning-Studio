@@ -257,8 +257,12 @@ export async function* streamTutor(
       {
         model,
         stream: true,
-        stream_options: { include_usage: true },
-        reasoning_effort: "minimal",
+        ...(aiMode() !== "cloudflare"
+          ? {
+              stream_options: { include_usage: true },
+              reasoning_effort: "minimal",
+            }
+          : {}),
         max_tokens: 560,
         temperature: 0.2,
         messages: [
@@ -335,16 +339,21 @@ export async function structured<T>(
     delete wire.$schema;
     const client = await admittedClient({ ...options, signal: deadline });
     attempted = true;
+    const isCloudflare = aiMode() === "cloudflare";
     const response = await client.chat.completions.create(
       {
         model,
-        reasoning_effort: "minimal",
+        ...(isCloudflare ? {} : { reasoning_effort: "minimal" }),
         max_tokens: maxTokens,
         temperature: 0.15,
-        response_format: {
-          type: "json_schema",
-          json_schema: { name, schema: wire, strict: true },
-        },
+        ...(isCloudflare
+          ? { response_format: { type: "json_object" } }
+          : {
+              response_format: {
+                type: "json_schema",
+                json_schema: { name, schema: wire, strict: true },
+              },
+            }),
         messages: [
           { role: "system", content: prompt },
           { role: "user", content: data },
