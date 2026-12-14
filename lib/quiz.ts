@@ -29,7 +29,8 @@ const generatedWire = z.strictObject({
     .array(
       z.strictObject({
         type: z.enum(["mcq", "short"]),
-        prompt: z.string().min(8).max(350),
+        prompt: z.string().min(8).max(350).optional(),
+        question: z.string().min(8).max(350).optional(),
         options: z.array(z.string().min(1).max(170)).max(5),
         answer: z.string().min(1).max(420),
         rubric: z.string().max(480),
@@ -110,10 +111,13 @@ export async function generateQuiz(
       1650,
       { signal, admit: providerAdmission(uid) },
     );
-    const parsed = response.questions.map(({ options, rubric, ...entry }) =>
-      entry.type === "mcq"
-        ? quizSpecSchema.safeParse({ ...entry, options })
-        : quizSpecSchema.safeParse({ ...entry, rubric }),
+    const parsed = response.questions.map(
+      ({ prompt, question, options, rubric, ...entry }) => {
+        const normalized = { ...entry, prompt: prompt ?? question };
+        return entry.type === "mcq"
+          ? quizSpecSchema.safeParse({ ...normalized, options })
+          : quizSpecSchema.safeParse({ ...normalized, rubric });
+      },
     );
     if (
       parsed.length !== n ||
@@ -121,8 +125,11 @@ export async function generateQuiz(
         (result) =>
           !result.success || !lesson.topics.includes(result.data.topic),
       ) ||
-      new Set(response.questions.map((q) => q.prompt.trim().toLowerCase()))
-        .size !== n ||
+      new Set(
+        response.questions.map((q) =>
+          (q.prompt ?? q.question ?? "").trim().toLowerCase(),
+        ),
+      ).size !== n ||
       (n > 1 && new Set(response.questions.map((q) => q.type)).size !== 2) ||
       (topic && response.questions.every((q) => q.topic !== topic))
     )
