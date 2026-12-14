@@ -7,20 +7,23 @@ export type ProviderOptions = {
   signal?: AbortSignal;
   admit: () => Promise<void>;
 };
-let client: OpenAI | undefined;
+let geminiClient: OpenAI | undefined;
+let cloudflareClient: OpenAI | undefined;
 
 async function admittedClient(options?: ProviderOptions) {
-  const client = gemini(); // Missing configuration must not spend a quota.
+  const mode = aiMode();
+  const client = mode === "cloudflare" ? cloudflare() : gemini();
   options?.signal?.throwIfAborted();
   await options?.admit();
   options?.signal?.throwIfAborted();
   return client;
 }
-export function aiMode(): "demo" | "gemini" {
+export function aiMode(): "demo" | "gemini" | "cloudflare" {
   const value = process.env.AI_PROVIDER ?? (isDemo() ? "demo" : "gemini");
   if (
     (value === "gemini" && process.env.DEMO_PUBLIC_PREVIEW !== "1") ||
-    (value === "demo" && isDemo())
+    (value === "demo" && isDemo()) ||
+    (value === "cloudflare" && process.env.CLOUDFLARE_API_KEY)
   )
     return value;
   throw new HttpError(503, "AI_CONFIG", "The AI provider is not configured.");
@@ -35,16 +38,36 @@ function gemini() {
       "AI_CONFIG",
       "Set a Gemini API key to enable live AI.",
     );
-  return (client ??= new OpenAI({
+  return (geminiClient ??= new OpenAI({
     apiKey: key,
     baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/",
     timeout: 20_000,
     maxRetries: 1,
   }));
 }
-function configuredModel(setting: "OPENAI_CHAT_MODEL" | "OPENAI_EMBED_MODEL") {
-  const model = process.env[setting];
-  if (!model || !/^[a-zA-Z0-9._-]{1,100}$/.test(model))
+function cloudflare() {
+  if (typeof window !== "undefined")
+    throw new Error("The AI client is server-only.");
+  const key = process.env.CLOUDFLARE_API_KEY;
+  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+  if (!key || !accountId)
+    throw new HttpError(
+      503,
+      "AI_CONFIG",
+      "Set CLOUDFLARE_API_KEY and CLOUDFLARE_ACCOUNT_ID to enable Cloudflare AI.",
+    );
+  return (cloudflareClient ??= new OpenAI({
+    apiKey: key,
+    baseURL: `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/v1`,
+    timeout: 30_000,
+    maxRetries: 1,
+  }));
+}
+function configuredModel(setting: "CHAT_MODEL" | "EMBED_MODEL") {
+  const model =
+    process.env[setting === "CHAT_MODEL" ? "OPENAI_CHAT_MODEL" : "OPENAI_EMBED_MODEL"] ??
+    process.env[setting === "CHAT_MODEL" ? "CLOUDFLARE_CHAT_MODEL" : "CLOUDFLARE_EMBED_MODEL"];
+  if (!model || !/^[a-zA-Z0-9._\-/@]+$/.test(model))
     throw new HttpError(
       503,
       "AI_CONFIG",
@@ -55,7 +78,7 @@ function configuredModel(setting: "OPENAI_CHAT_MODEL" | "OPENAI_EMBED_MODEL") {
 export const embeddingModel = () =>
   aiMode() === "demo"
     ? "local-hashed-terms-v1"
-    : configuredModel("OPENAI_EMBED_MODEL");
+    : configuredModel("EMBED_MODEL");
 export const embeddingSchema = z
   .array(z.number())
   .min(64)
@@ -102,7 +125,7 @@ export function aiFailure(error: unknown): HttpError {
     return new HttpError(
       429,
       "PROVIDER_LIMIT",
-      "Gemini’s quota is busy. Try again a little later.",
+      "AI quota is busy. Try again a little later.",
     );
   if (
     error instanceof OpenAI.APIConnectionTimeoutError ||
@@ -120,7 +143,7 @@ export function aiFailure(error: unknown): HttpError {
     return new HttpError(
       503,
       "AI_CONFIG",
-      "Gemini credentials or model access need attention.",
+      "AI credentials or model access need attention.",
     );
   return new HttpError(
     502,
@@ -226,7 +249,7 @@ export async function* streamTutor(
   let attempted = false;
   let upstreamStatus: number | null = null;
   try {
-    model = configuredModel("OPENAI_CHAT_MODEL");
+    model = configuredModel("CHAT_MODEL");
     const client = await admittedClient({ ...options, signal: deadline });
     attempted = true;
     const stream = await client.chat.completions.create(
@@ -306,7 +329,7 @@ export async function structured<T>(
     total_tokens: number;
   } | null = null;
   try {
-    model = configuredModel("OPENAI_CHAT_MODEL");
+    model = configuredModel("CHAT_MODEL");
     const wire = z.toJSONSchema(schema, { target: "draft-7" });
     delete wire.$schema;
     const client = await admittedClient({ ...options, signal: deadline });
